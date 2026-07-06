@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ============ SEO BÁSICO ============ -->
+    <title>Contato | Renato Oliveira - Desenvolvedor Front-End</title>
+    <meta
+      name="description"
+      content="Entre em contato com Renato Oliveira para orçamentos, propostas de trabalho ou parcerias em projetos de desenvolvimento Front-End."
+    />
+    <meta
+      name="keywords"
+      content="contato, orçamento front-end, contratar desenvolvedor, fale conosco"
+    />
+    <meta name="author" content="Renato Oliveira" />
+    <link
+      rel="canonical"
+      href="https://www.renatooliveiradev.com/contato.html"
+    />
+
+    <meta property="og:title" content="Contato | Renato Oliveira" />
+    <meta
+      property="og:description"
+      content="Fale com Renato Oliveira sobre seu próximo projeto Front-End."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💜</text></svg>"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav__logo">Renato<span>Oliveira</span></a>
+
+        <ul class="nav__lista">
+          <li><a href="index.html" class="nav__link">Início</a></li>
+          <li><a href="sobre.html" class="nav__link">Sobre</a></li>
+          <li><a href="projetos.html" class="nav__link">Projetos</a></li>
+          <li>
+            <a href="contato.html" class="nav__link nav__link--ativo"
+              >Contato</a
+            >
+          </li>
+        </ul>
+
+        <div class="nav__acoes">
+          <button
+            class="tema-toggle"
+            aria-label="Alternar tema claro/escuro"
+            title="Alternar tema"
+          >
+            🌙
+          </button>
+          <button class="nav__toggle" aria-label="Abrir menu de navegação">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="banner-pagina">
+        <div class="container">
+          <h1>Fale Comigo</h1>
+          <p>Tem um projeto em mente? Envie sua mensagem</p>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="form-grid">
+            <!-- ============ FORMULÁRIO DE CONTATO ============ -->
+            <form id="form-contato" class="form revelar" novalidate>
+              <h2 style="margin-bottom: 0.5rem">Envie uma mensagem</h2>
+              <p class="card__texto" style="margin-bottom: 1rem">
+                Todos os campos são obrigatórios.
+              </p>
+
+              <div class="campo">
+                <label for="nome">Nome completo</label>
+                <input
+                  type="text"
+                  id="nome"
+                  name="nome"
+                  placeholder="Digite seu nome"
+                  autocomplete="name"
+                />
+                <span class="msg-erro" id="erro-nome"></span>
+              </div>
+
+              <div class="campo">
+                <label for="email">E-mail</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="seuemail@exemplo.com"
+                  autocomplete="email"
+                />
+                <span class="msg-erro" id="erro-email"></span>
+              </div>
+
+              <div class="campo">
+                <label for="assunto">Assunto</label>
+                <input
+                  type="text"
+                  id="assunto"
+                  name="assunto"
+                  placeholder="Ex: Orçamento de site institucional"
+                />
+                <span class="msg-erro" id="erro-assunto"></span>
+              </div>
+
+              <div class="campo">
+                <label for="mensagem">Mensagem</label>
+                <textarea
+                  id="mensagem"
+                  name="mensagem"
+                  rows="5"
+                  placeholder="Conte-me um pouco sobre seu projeto..."
+                ></textarea>
+                <span class="msg-erro" id="erro-mensagem"></span>
+              </div>
+
+              <button type="submit" class="botao botao-primario form__envio">
+                Enviar mensagem
+              </button>
+
+              <div class="form__status" role="alert" aria-live="polite"></div>
+            </form>
+
+            <!-- ============ INFORMAÇÕES DE CONTATO ============ -->
+            <div class="info-contato revelar">
+              <div class="card">
+                <h2 style="margin-bottom: 1.2rem">Outros canais</h2>
+
+                <div class="info-contato__item">
+                  <span class="info-contato__icone">✉️</span>
+                  <div>
+                    <strong>E-mail</strong>
+                    <p class="card__texto">renatoj.oliveiracruz@gmail.com</p>
+                  </div>
+                </div>
+
+                <div class="info-contato__item" style="margin-top: 1.2rem">
+                  <span class="info-contato__icone">📍</span>
+                  <div>
+                    <strong>Localização</strong>
+                    <p class="card__texto">
+                      Atendimento remoto para todo o Brasil
+                    </p>
+                  </div>
+                </div>
+
+                <div class="info-contato__item" style="margin-top: 1.2rem">
+                  <span class="info-contato__icone">⏱️</span>
+                  <div>
+                    <strong>Tempo de resposta</strong>
+                    <p class="card__texto">Normalmente em até 24 horas úteis</p>
+                  </div>
+                </div>
+
+                <div
+                  class="rodape__redes"
+                  style="justify-content: flex-start; margin-top: 1.6rem"
+                >
+                  <a
+                    href="https://www.linkedin.com/in/renato-oliveira-cruz/"
+                    aria-label="LinkedIn"
+                    title="LinkedIn"
+                    >in</a
+                  >
+                  <a
+                    href="https://github.com/RenatoOliveiraCruz"
+                    aria-label="GitHub"
+                    title="GitHub"
+                    >gh</a
+                  >
+                  <a
+                    href="https://www.instagram.com/renatoj.cruz/"
+                    aria-label="Instagram"
+                    title="Instagram"
+                    >ig</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <a href="index.html" class="nav__logo">Renato<span>Oliveira</span></a>
+        <div class="rodape__redes">
+          <a
+            href="https://www.linkedin.com/in/renato-oliveira-cruz/"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            >in</a
+          >
+          <a
+            href="https://github.com/RenatoOliveiraCruz"
+            aria-label="GitHub"
+            title="GitHub"
+            >gh</a
+          >
+          <a
+            href="https://www.instagram.com/renatoj.cruz/"
+            aria-label="Instagram"
+            title="Instagram"
+            >ig</a
+          >
+        </div>
+        <p class="rodape__copy">
+          &copy; <span id="ano-atual"></span> Renato Oliveira. Todos os direitos
+          reservados.
+        </p>
+      </div>
+    </footer>
+
+    <button class="topo-btn" aria-label="Voltar ao topo">↑</button>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

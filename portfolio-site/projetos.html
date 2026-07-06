@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ============ SEO BÁSICO ============ -->
+    <title>Projetos | Renato Oliveira - Desenvolvedor Front-End</title>
+    <meta
+      name="description"
+      content="Confira os principais projetos de Front-End desenvolvidos por Renato Oliveira, incluindo sites institucionais, aplicações React e landing pages responsivas."
+    />
+    <meta
+      name="keywords"
+      content="portfólio de projetos, projetos front-end, React, JavaScript, landing page, sites responsivos"
+    />
+    <meta name="author" content="Renato Oliveira" />
+    <link
+      rel="canonical"
+      href="https://www.renato-oliveira-dev.com/projetos.html"
+    />
+
+    <meta property="og:title" content="Projetos | Renato Oliveira" />
+    <meta
+      property="og:description"
+      content="Galeria de projetos de desenvolvimento Front-End."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💜</text></svg>"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav__logo">Renato<span>Oliveira</span></a>
+
+        <ul class="nav__lista">
+          <li><a href="index.html" class="nav__link">Início</a></li>
+          <li><a href="sobre.html" class="nav__link">Sobre</a></li>
+          <li>
+            <a href="projetos.html" class="nav__link nav__link--ativo"
+              >Projetos</a
+            >
+          </li>
+          <li><a href="contato.html" class="nav__link">Contato</a></li>
+        </ul>
+
+        <div class="nav__acoes">
+          <button
+            class="tema-toggle"
+            aria-label="Alternar tema claro/escuro"
+            title="Alternar tema"
+          >
+            🌙
+          </button>
+          <button class="nav__toggle" aria-label="Abrir menu de navegação">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="banner-pagina">
+        <div class="container">
+          <h1>Meus Projetos</h1>
+          <p>
+            Uma seleção de trabalhos desenvolvidos com HTML, CSS, JavaScript e
+            frameworks modernos
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <!-- Filtro interativo por categoria (JavaScript) -->
+          <div class="filtros revelar">
+            <button class="filtro-btn ativo" data-categoria="todos">
+              Todos
+            </button>
+            <button class="filtro-btn" data-categoria="react">React</button>
+            <button class="filtro-btn" data-categoria="landing">
+              Landing Pages
+            </button>
+            <button class="filtro-btn" data-categoria="institucional">
+              Institucional
+            </button>
+          </div>
+
+          <div class="grade">
+            <article class="projeto-card revelar" data-categoria="react">
+              <div
+                class="projeto-card__capa"
+                style="background: linear-gradient(135deg, #6c5ce7, #00cec9)"
+              >
+                📊
+              </div>
+              <div class="projeto-card__corpo">
+                <h3>Dashboard Financeiro</h3>
+                <p class="card__texto">
+                  Painel interativo de controle financeiro pessoal construído em
+                  React com gráficos dinâmicos.
+                </p>
+                <div class="projeto-card__tags">
+                  <span class="tag">React</span>
+                  <span class="tag">Chart.js</span>
+                  <span class="tag">CSS Grid</span>
+                </div>
+                <a href="#" class="projeto-card__link">Ver detalhes →</a>
+              </div>
+            </article>
+
+            <article class="projeto-card revelar" data-categoria="landing">
+              <div
+                class="projeto-card__capa"
+                style="background: linear-gradient(135deg, #ff7675, #fdcb6e)"
+              >
+                🚀
+              </div>
+              <div class="projeto-card__corpo">
+                <h3>Landing Page - App Fitness</h3>
+                <p class="card__texto">
+                  Página de conversão responsiva para divulgação de aplicativo
+                  de treinos, com animações CSS.
+                </p>
+                <div class="projeto-card__tags">
+                  <span class="tag">HTML5</span>
+                  <span class="tag">CSS3</span>
+                  <span class="tag">JavaScript</span>
+                </div>
+                <a href="#" class="projeto-card__link">Ver detalhes →</a>
+              </div>
+            </article>
+
+            <article
+              class="projeto-card revelar"
+              data-categoria="institucional"
+            >
+              <div
+                class="projeto-card__capa"
+                style="background: linear-gradient(135deg, #00b894, #0984e3)"
+              >
+                🏢
+              </div>
+              <div class="projeto-card__corpo">
+                <h3>Site Institucional - Estúdio Criativo</h3>
+                <p class="card__texto">
+                  Site institucional com Bootstrap para agência de design, com
+                  formulário de orçamento validado.
+                </p>
+                <div class="projeto-card__tags">
+                  <span class="tag">Bootstrap</span>
+                  <span class="tag">jQuery</span>
+                  <span class="tag">SEO</span>
+                </div>
+                <a href="#" class="projeto-card__link">Ver detalhes →</a>
+              </div>
+            </article>
+
+            <article class="projeto-card revelar" data-categoria="react">
+              <div
+                class="projeto-card__capa"
+                style="background: linear-gradient(135deg, #a29bfe, #6c5ce7)"
+              >
+                ✅
+              </div>
+              <div class="projeto-card__corpo">
+                <h3>Lista de Tarefas (To-Do App)</h3>
+                <p class="card__texto">
+                  Aplicação de tarefas com React Hooks, armazenamento local e
+                  interface responsiva.
+                </p>
+                <div class="projeto-card__tags">
+                  <span class="tag">React</span>
+                  <span class="tag">Hooks</span>
+                  <span class="tag">LocalStorage</span>
+                </div>
+                <a href="#" class="projeto-card__link">Ver detalhes →</a>
+              </div>
+            </article>
+
+            <article class="projeto-card revelar" data-categoria="landing">
+              <div
+                class="projeto-card__capa"
+                style="background: linear-gradient(135deg, #fd79a8, #fdcb6e)"
+              >
+                🛍️
+              </div>
+              <div class="projeto-card__corpo">
+                <h3>Landing Page - Loja Virtual</h3>
+                <p class="card__texto">
+                  Página promocional de e-commerce simplificado com efeitos
+                  interativos de hover e scroll.
+                </p>
+                <div class="projeto-card__tags">
+                  <span class="tag">HTML5</span>
+                  <span class="tag">CSS3</span>
+                  <span class="tag">Flat Design</span>
+                </div>
+                <a href="#" class="projeto-card__link">Ver detalhes →</a>
+              </div>
+            </article>
+
+            <article
+              class="projeto-card revelar"
+              data-categoria="institucional"
+            >
+              <div
+                class="projeto-card__capa"
+                style="background: linear-gradient(135deg, #636e72, #2d3436)"
+              >
+                📰
+              </div>
+              <div class="projeto-card__corpo">
+                <h3>Blog Pessoal</h3>
+                <p class="card__texto">
+                  Blog institucional com estrutura semântica em HTML5, otimizado
+                  para SEO e leitura confortável.
+                </p>
+                <div class="projeto-card__tags">
+                  <span class="tag">HTML5</span>
+                  <span class="tag">CSS3</span>
+                  <span class="tag">SEO</span>
+                </div>
+                <a href="#" class="projeto-card__link">Ver detalhes →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <a href="index.html" class="nav__logo">Renato<span>Oliveira</span></a>
+        <div class="rodape__redes">
+          <a
+            href="https://www.linkedin.com/in/renato-oliveira-cruz/"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+            >in</a
+          >
+          <a
+            href="https://github.com/RenatoOliveiraCruz"
+            aria-label="GitHub"
+            title="GitHub"
+            >gh</a
+          >
+          <a
+            href="https://www.instagram.com/renatoj.cruz/"
+            aria-label="Instagram"
+            title="Instagram"
+            >ig</a
+          >
+        </div>
+        <p class="rodape__copy">
+          &copy; <span id="ano-atual"></span> Renato Oliveira. Todos os direitos
+          reservados.
+        </p>
+      </div>
+    </footer>
+
+    <button class="topo-btn" aria-label="Voltar ao topo">↑</button>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

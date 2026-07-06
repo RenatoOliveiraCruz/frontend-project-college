@@ -1,0 +1,797 @@
+/* =========================================================
+   ARENA DEV — Portfólio Pessoal
+   Arquivo: style.css
+   Descrição: Estilos globais, tema claro/escuro, layout
+   responsivo (mobile-first) e componentes reutilizáveis.
+   ========================================================= */
+
+/* -----------------------------
+   1. RESET BÁSICO
+------------------------------ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* -----------------------------
+   2. VARIÁVEIS DE TEMA (CSS Custom Properties)
+   Tema claro é o padrão; tema escuro é ativado
+   via atributo [data-theme="dark"] no <html>.
+------------------------------ */
+:root {
+  --cor-primaria: #6c5ce7;
+  --cor-primaria-escura: #5341c9;
+  --cor-secundaria: #00cec9;
+  --cor-fundo: #ffffff;
+  --cor-fundo-alt: #f5f6fa;
+  --cor-texto: #2d3436;
+  --cor-texto-suave: #636e72;
+  --cor-borda: #e1e4e8;
+  --cor-card: #ffffff;
+  --sombra: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --fonte-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --transicao: all 0.3s ease;
+}
+
+[data-theme="dark"] {
+  --cor-fundo: #1a1a2e;
+  --cor-fundo-alt: #16213e;
+  --cor-texto: #f1f2f6;
+  --cor-texto-suave: #b2bec3;
+  --cor-borda: #2f3542;
+  --cor-card: #232946;
+  --sombra: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+body {
+  font-family: var(--fonte-base);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  transition: var(--transicao);
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+section {
+  padding: 4rem 0;
+}
+
+.secao-alt {
+  background-color: var(--cor-fundo-alt);
+}
+
+.titulo-secao {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.subtitulo-secao {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  margin-bottom: 2.5rem;
+}
+
+/* -----------------------------
+   3. BOTÕES
+------------------------------ */
+.botao {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: var(--transicao);
+}
+
+.botao-primario {
+  background-color: var(--cor-primaria);
+  color: #fff;
+}
+
+.botao-primario:hover {
+  background-color: var(--cor-primaria-escura);
+  transform: translateY(-2px);
+}
+
+.botao-secundario {
+  border: 2px solid var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.botao-secundario:hover {
+  background-color: var(--cor-primaria);
+  color: #fff;
+}
+
+/* -----------------------------
+   4. CABEÇALHO / NAVEGAÇÃO
+------------------------------ */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--cor-fundo);
+  box-shadow: var(--sombra);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.nav__logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--cor-primaria);
+}
+
+.nav__logo span {
+  color: var(--cor-texto);
+}
+
+.nav__lista {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav__link {
+  font-weight: 600;
+  position: relative;
+  padding: 0.3rem 0;
+  color: var(--cor-texto);
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: var(--cor-primaria);
+  transition: var(--transicao);
+}
+
+.nav__link:hover::after,
+.nav__link--ativo::after {
+  width: 100%;
+}
+
+.nav__link--ativo {
+  color: var(--cor-primaria);
+}
+
+.nav__acoes {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Botão de alternância de tema (dark/light) */
+.tema-toggle {
+  font-size: 1.3rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--cor-fundo-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transicao);
+}
+
+.tema-toggle:hover {
+  background-color: var(--cor-borda);
+}
+
+/* Botão hambúrguer (menu mobile) */
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 30px;
+}
+
+.nav__toggle span {
+  display: block;
+  height: 3px;
+  background-color: var(--cor-texto);
+  border-radius: 2px;
+  transition: var(--transicao);
+}
+
+.nav__toggle.ativo span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nav__toggle.ativo span:nth-child(2) {
+  opacity: 0;
+}
+.nav__toggle.ativo span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* -----------------------------
+   5. HERO (seção inicial)
+------------------------------ */
+.hero {
+  padding: 5rem 0;
+}
+
+.hero__conteudo {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.hero__texto {
+  text-align: center;
+}
+
+.hero__saudacao {
+  color: var(--cor-primaria);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.hero__titulo {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.hero__titulo .destaque {
+  color: var(--cor-primaria);
+}
+
+.hero__descricao {
+  color: var(--cor-texto-suave);
+  margin-bottom: 2rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero__botoes {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero__imagem {
+  display: flex;
+  justify-content: center;
+}
+
+.avatar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: var(--sombra);
+}
+
+/* -----------------------------
+   6. CARDS DE HABILIDADES / SERVIÇOS
+------------------------------ */
+.grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--sombra);
+  transition: var(--transicao);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card__icone {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.card__titulo {
+  margin-bottom: 0.6rem;
+  font-size: 1.15rem;
+}
+
+.card__texto {
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
+}
+
+/* -----------------------------
+   7. BARRAS DE HABILIDADE (página Sobre)
+------------------------------ */
+.habilidade {
+  margin-bottom: 1.4rem;
+}
+
+.habilidade__topo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.habilidade__barra {
+  width: 100%;
+  height: 10px;
+  background-color: var(--cor-borda);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.habilidade__progresso {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
+  width: 0%;
+  border-radius: 6px;
+  transition: width 1.4s ease;
+}
+
+/* -----------------------------
+   8. TIMELINE (experiência)
+------------------------------ */
+.timeline {
+  position: relative;
+  padding-left: 1.6rem;
+  border-left: 3px solid var(--cor-borda);
+}
+
+.timeline__item {
+  position: relative;
+  margin-bottom: 2.2rem;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -2.05rem;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--cor-primaria);
+  border: 3px solid var(--cor-fundo);
+}
+
+.timeline__data {
+  color: var(--cor-primaria);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.timeline__titulo {
+  margin: 0.3rem 0;
+}
+
+.timeline__texto {
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
+}
+
+/* -----------------------------
+   9. FILTROS E PROJETOS
+------------------------------ */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 2.5rem;
+}
+
+.filtro-btn {
+  padding: 0.5rem 1.3rem;
+  border-radius: 20px;
+  border: 2px solid var(--cor-borda);
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  transition: var(--transicao);
+}
+
+.filtro-btn:hover {
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.filtro-btn.ativo {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: #fff;
+}
+
+.projeto-card {
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: var(--transicao);
+}
+
+.projeto-card:hover {
+  transform: translateY(-6px);
+}
+
+.projeto-card__capa {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: #fff;
+}
+
+.projeto-card__corpo {
+  padding: 1.4rem;
+}
+
+.projeto-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0.8rem;
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 10px;
+  background-color: var(--cor-fundo-alt);
+  color: var(--cor-texto-suave);
+}
+
+.projeto-card__link {
+  font-weight: 700;
+  color: var(--cor-primaria);
+  font-size: 0.9rem;
+}
+
+.escondido {
+  display: none !important;
+}
+
+/* -----------------------------
+   10. FORMULÁRIO DE CONTATO
+------------------------------ */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 8px;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: var(--transicao);
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+}
+
+.campo input.erro,
+.campo textarea.erro {
+  border-color: #e74c3c;
+}
+
+.msg-erro {
+  color: #e74c3c;
+  font-size: 0.8rem;
+  min-height: 1rem;
+}
+
+.form__envio {
+  align-self: flex-start;
+}
+
+.form__status {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  display: none;
+}
+
+.form__status.sucesso {
+  display: block;
+  background-color: #d4f8e8;
+  color: #1e824c;
+}
+
+.form__status.falha {
+  display: block;
+  background-color: #fde2e2;
+  color: #c0392b;
+}
+
+.info-contato {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.info-contato__item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.info-contato__icone {
+  font-size: 1.4rem;
+  color: var(--cor-primaria);
+}
+
+/* -----------------------------
+   11. ANIMAÇÃO DE REVELAÇÃO NO SCROLL
+------------------------------ */
+.revelar {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.revelar.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -----------------------------
+   12. BOTÃO VOLTAR AO TOPO
+------------------------------ */
+.topo-btn {
+  position: fixed;
+  bottom: 1.6rem;
+  right: 1.6rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--cor-primaria);
+  color: #fff;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--sombra);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: var(--transicao);
+  z-index: 999;
+}
+
+.topo-btn.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* -----------------------------
+   13. RODAPÉ
+------------------------------ */
+.rodape {
+  background-color: var(--cor-fundo-alt);
+  padding: 2.5rem 0 1.5rem;
+  text-align: center;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.rodape__redes {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin: 1rem 0;
+}
+
+.rodape__redes a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transicao);
+}
+
+.rodape__redes a:hover {
+  background-color: var(--cor-primaria);
+  color: #fff;
+}
+
+.rodape__copy {
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+  margin-top: 0.8rem;
+}
+
+/* -----------------------------
+   14. PÁGINA HERO INTERNA (banner de página)
+------------------------------ */
+.banner-pagina {
+  padding: 3rem 0;
+  text-align: center;
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+  color: #fff;
+}
+
+.banner-pagina h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.banner-pagina p {
+  opacity: 0.9;
+}
+
+/* -----------------------------
+   15. RESPONSIVIDADE
+   Mobile-first: regras acima cobrem telas pequenas.
+   Breakpoints ampliam layout para tablets e desktops.
+------------------------------ */
+
+/* Tablets (>= 768px) */
+@media (min-width: 768px) {
+  .hero__conteudo {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .hero__texto {
+    text-align: left;
+    flex: 1;
+  }
+
+  .hero__descricao {
+    margin-left: 0;
+  }
+
+  .hero__botoes {
+    justify-content: flex-start;
+  }
+
+  .grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+/* Desktops (>= 992px) */
+@media (min-width: 992px) {
+  .nav__toggle {
+    display: none;
+  }
+
+  .grade {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero__titulo {
+    font-size: 3rem;
+  }
+}
+
+/* Menu mobile (< 992px) */
+@media (max-width: 991px) {
+  .nav__toggle {
+    display: flex;
+  }
+
+  .nav__lista {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--cor-fundo);
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: max-height 0.4s ease;
+  }
+
+  .nav__lista.aberta {
+    max-height: 400px;
+  }
+
+  .nav__lista li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav__link {
+    display: block;
+    padding: 1rem;
+  }
+}
