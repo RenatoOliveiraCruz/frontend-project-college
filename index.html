@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ============ SEO BÁSICO ============ -->
+    <title>Renato Oliveira | Desenvolvedor Front-End</title>
+    <meta
+      name="description"
+      content="Portfólio de Renato Oliveira, desenvolvedor Front-End especializado em HTML5, CSS3, JavaScript, React e Bootstrap. Conheça meus projetos e entre em contato."
+    />
+    <meta
+      name="keywords"
+      content="desenvolvedor front-end, portfólio, HTML5, CSS3, JavaScript, React, Bootstrap, web design responsivo"
+    />
+    <meta name="author" content="Renato Oliveira" />
+    <link rel="canonical" href="https://www.renatooliveiradev.com/index.html" />
+
+    <!-- Open Graph (compartilhamento em redes sociais) -->
+    <meta
+      property="og:title"
+      content="Renato Oliveira | Desenvolvedor Front-End"
+    />
+    <meta
+      property="og:description"
+      content="Portfólio pessoal com projetos, habilidades e contato de Renato Oliveira, desenvolvedor Front-End."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💜</text></svg>"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ============ CABEÇALHO / NAVEGAÇÃO ============ -->
+    <header class="cabecalho">
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav__logo">Renato<span>Oliveira</span></a>
+
+        <ul class="nav__lista">
+          <li>
+            <a href="index.html" class="nav__link nav__link--ativo">Início</a>
+          </li>
+          <li><a href="sobre.html" class="nav__link">Sobre</a></li>
+          <li><a href="projetos.html" class="nav__link">Projetos</a></li>
+          <li><a href="contato.html" class="nav__link">Contato</a></li>
+        </ul>
+
+        <div class="nav__acoes">
+          <button
+            class="tema-toggle"
+            aria-label="Alternar tema claro/escuro"
+            title="Alternar tema"
+          >
+            🌙
+          </button>
+          <button class="nav__toggle" aria-label="Abrir menu de navegação">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <div class="container hero__conteudo">
+          <div class="hero__texto revelar">
+            <span class="hero__saudacao">Olá, eu sou</span>
+            <h1 class="hero__titulo">
+              Renato Oliveira <br />
+              Desenvolvedor <span class="destaque">Front-End</span>
+            </h1>
+            <p class="hero__descricao">
+              Crio interfaces web responsivas, acessíveis e visualmente
+              atraentes, unindo HTML5, CSS3 e JavaScript para transformar ideias
+              em experiências digitais.
+            </p>
+            <div class="hero__botoes">
+              <a href="projetos.html" class="botao botao-primario"
+                >Ver projetos</a
+              >
+              <a href="contato.html" class="botao botao-secundario"
+                >Fale comigo</a
+              >
+            </div>
+          </div>
+          <div class="hero__imagem revelar">
+            <div class="avatar" aria-hidden="true">RO</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HABILIDADES / SERVIÇOS ============ -->
+      <section class="secao-alt">
+        <div class="container">
+          <h2 class="titulo-secao revelar">O que eu faço</h2>
+          <p class="subtitulo-secao revelar">
+            Soluções completas para a camada visual e interativa da web
+          </p>
+
+          <div class="grade">
+            <article class="card revelar">
+              <div class="card__icone">🧱</div>
+              <h3 class="card__titulo">Estruturação com HTML5</h3>
+              <p class="card__texto">
+                Marcação semântica, acessível e otimizada para mecanismos de
+                busca (SEO).
+              </p>
+            </article>
+
+            <article class="card revelar">
+              <div class="card__icone">🎨</div>
+              <h3 class="card__titulo">Estilização com CSS3</h3>
+              <p class="card__texto">
+                Layouts responsivos com Flexbox, Grid, variáveis CSS e temas
+                claro/escuro.
+              </p>
+            </article>
+
+            <article class="card revelar">
+              <div class="card__icone">⚙️</div>
+              <h3 class="card__titulo">Interatividade com JavaScript</h3>
+              <p class="card__texto">
+                Validações, animações e comportamentos dinâmicos para uma ótima
+                experiência de uso.
+              </p>
+            </article>
+
+            <article class="card revelar">
+              <div class="card__icone">📱</div>
+              <h3 class="card__titulo">Design Responsivo</h3>
+              <p class="card__texto">
+                Sites que se adaptam perfeitamente a celulares, tablets e
+                desktops.
+              </p>
+            </article>
+
+            <article class="card revelar">
+              <div class="card__icone">⚛️</div>
+              <h3 class="card__titulo">Bibliotecas e Frameworks</h3>
+              <p class="card__texto">
+                Experiência com React, jQuery e Bootstrap para acelerar o
+                desenvolvimento.
+              </p>
+            </article>
+
+            <article class="card revelar">
+              <div class="card__icone">🚀</div>
+              <h3 class="card__titulo">Performance e SEO</h3>
+              <p class="card__texto">
+                Código limpo, leve e otimizado para bom posicionamento em
+                buscadores.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CHAMADA FINAL ============ -->
+      <section>
+        <div class="container">
+          <div
+            class="card revelar"
+            style="text-align: center; padding: 3rem 1.5rem"
+          >
+            <h2 style="margin-bottom: 0.8rem">Vamos criar algo juntos?</h2>
+            <p class="card__texto" style="margin-bottom: 1.6rem">
+              Estou disponível para novos projetos e parcerias.
+            </p>
+            <a href="contato.html" class="botao botao-primario"
+              >Entrar em contato</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ RODAPÉ ============ -->
+    <footer class="rodape">
+      <div class="container">
+        <a href="index.html" class="nav__logo">Renato<span>Oliveira</span></a>
+        <div class="rodape__redes">
+          <a href="#" aria-label="LinkedIn" title="LinkedIn">in</a>
+          <a href="#" aria-label="GitHub" title="GitHub">gh</a>
+          <a href="#" aria-label="Instagram" title="Instagram">ig</a>
+        </div>
+        <p class="rodape__copy">
+          &copy; <span id="ano-atual"></span> Renato Oliveira. Todos os direitos
+          reservados.
+        </p>
+      </div>
+    </footer>
+
+    <button class="topo-btn" aria-label="Voltar ao topo">↑</button>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
